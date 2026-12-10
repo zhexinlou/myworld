@@ -1,34 +1,36 @@
-# desktop
+# MyWorld desktop
 
-An Electron application with React and TypeScript
+Desktop workbench for video and world model research. Built with Electron, Vite, React and TypeScript.
 
-## Recommended IDE Setup
+## Layout
 
-- [VSCode](https://code.visualstudio.com/) + [ESLint](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint) + [Prettier](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode)
+- `src/main` — main process (Node.js): everything that touches the machine.
+- `src/preload` — the typed API exposed to the UI through `contextBridge`.
+- `src/renderer` — the React UI. No Node access.
+- `src/shared` — IPC channel names and types shared by all three.
 
-## Project Setup
-
-### Install
+## Development
 
 ```bash
-$ npm install
+npm install
+npm run dev
 ```
 
-### Development
+## Checks
 
 ```bash
-$ npm run dev
+npm run lint
+npm run typecheck
 ```
 
-### Build
+## Build
 
 ```bash
-# For windows
-$ npm run build:win
+# Unpacked app for the current platform, in dist/
+npm run build:unpack
 
-# For macOS
-$ npm run build:mac
-
-# For Linux
-$ npm run build:linux
+# Installers
+npm run build:mac
+npm run build:win
+npm run build:linux
 ```
