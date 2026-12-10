@@ -2,6 +2,7 @@ import { app, shell, BrowserWindow, ipcMain } from 'electron'
 import { join } from 'path'
 import { electronApp, optimizer, is } from '@electron-toolkit/utils'
 import icon from '../../resources/icon.png?asset'
+import { IpcChannel, type AppInfo } from '../shared/ipc'
 
 function createWindow(): void {
   // Create the browser window.
@@ -12,6 +13,8 @@ function createWindow(): void {
     autoHideMenuBar: true,
     ...(process.platform === 'linux' ? { icon } : {}),
     webPreferences: {
+      contextIsolation: true,
+      nodeIntegration: false,
       preload: join(__dirname, '../preload/index.js'),
       sandbox: true
     }
@@ -22,7 +25,10 @@ function createWindow(): void {
   })
 
   mainWindow.webContents.setWindowOpenHandler((details) => {
-    shell.openExternal(details.url)
+    const { protocol } = new URL(details.url)
+    if (protocol === 'https:' || protocol === 'http:') {
+      shell.openExternal(details.url)
+    }
     return { action: 'deny' }
   })
 
@@ -49,8 +55,11 @@ app.whenReady().then(() => {
     optimizer.watchWindowShortcuts(window)
   })
 
-  // IPC test
-  ipcMain.on('ping', () => console.log('pong'))
+  ipcMain.handle(IpcChannel.GetAppInfo, (): AppInfo => ({
+    name: app.getName(),
+    version: app.getVersion(),
+    platform: process.platform
+  }))
 
   createWindow()
 
