@@ -10,8 +10,10 @@ function App(): React.JSX.Element {
 
   return (
     <main>
-      <h1>MyWorld</h1>
-      <p>{info ? `${info.name} ${info.version} on ${info.platform}` : 'Loading…'}</p>
+      <h1 className="text-2xl font-bold text-accent">MyWorld</h1>
+      <p className="text-fg-muted">
+        {info ? `${info.name} ${info.version} on ${info.platform}` : 'Loading…'}
+      </p>
     </main>
   )
 }
