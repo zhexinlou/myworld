@@ -1,21 +1,7 @@
-import { useEffect, useState } from 'react'
-import type { AppInfo } from '../../shared/ipc'
+import Workbench from './layout/Workbench'
 
 function App(): React.JSX.Element {
-  const [info, setInfo] = useState<AppInfo | null>(null)
-
-  useEffect(() => {
-    window.api.getAppInfo().then(setInfo)
-  }, [])
-
-  return (
-    <main>
-      <h1 className="text-2xl font-bold text-accent">MyWorld</h1>
-      <p className="text-fg-muted">
-        {info ? `${info.name} ${info.version} on ${info.platform}` : 'Loading…'}
-      </p>
-    </main>
-  )
+  return <Workbench />
 }
 
 export default App
