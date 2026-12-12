@@ -7,8 +7,8 @@ import { IpcChannel, type AppInfo } from '../shared/ipc'
 function createWindow(): void {
   // Create the browser window.
   const mainWindow = new BrowserWindow({
-    width: 900,
-    height: 670,
+    width: 1280,
+    height: 800,
     show: false,
     autoHideMenuBar: true,
     ...(process.platform === 'linux' ? { icon } : {}),
@@ -17,7 +17,9 @@ function createWindow(): void {
       nodeIntegration: false,
       preload: join(__dirname, '../preload/index.js'),
       sandbox: true
-    }
+    },
+    minWidth: 960,
+    minHeight: 600
   })
 
   mainWindow.on('ready-to-show', () => {
